@@ -353,6 +353,6 @@ jobs:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
           PROXY_SOCKS5: ${{ env.PROXY_SOCKS5 }}
-          HEADLESS: 'false'
+          HEADLESS: 'true'
         run: |
             xvfb-run --auto-servernum python godlike-renew.py
