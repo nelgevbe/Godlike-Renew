@@ -7,8 +7,8 @@ on:
 
 jobs:
   auto_renew_zampto:
-    runs-on: ubuntu-22.04
-    timeout-minutes: 30
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions:
       actions: write
       contents: read
@@ -44,7 +44,7 @@ jobs:
           GODLIKE_ACCOUNTS: ${{ secrets.GODLIKE_ACCOUNTS }}
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
-          HEADLESS: 'true'
+          HEADLESS: 'false'
         run: |
             xvfb-run --auto-servernum python godlike-renew.py
     
