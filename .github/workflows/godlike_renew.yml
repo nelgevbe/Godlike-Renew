@@ -7,7 +7,7 @@ on:
 
 jobs:
   auto_renew_zampto:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     timeout-minutes: 30
     permissions:
       actions: write
@@ -44,7 +44,7 @@ jobs:
           GODLIKE_ACCOUNTS: ${{ secrets.GODLIKE_ACCOUNTS }}
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHAT_ID: ${{ secrets.CHAT_ID }}
-          HEADLESS: 'false'
+          HEADLESS: 'true'
         run: |
             xvfb-run --auto-servernum python godlike-renew.py
     
@@ -57,7 +57,7 @@ jobs:
           pkill -f Xvfb || true
           rm -f sing-box sing-box-config.json sing-box.log
 
-      - name: 清理历史运行记录
+      - name: 🧹 清理工作流历史运行记录
         if: always()
         uses: Mattraks/delete-workflow-runs@v2
         with:
