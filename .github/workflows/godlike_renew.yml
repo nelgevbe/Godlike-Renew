@@ -6,7 +6,7 @@ on:
   workflow_dispatch:  # 允许手动触发
 
 jobs:
-  auto_renew_zampto:
+  renew:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
